@@ -1,3 +1,4 @@
+| Startup programs | Only when you flip a switch in "Starts with Windows". It writes the same on/off value Task Manager writes (`StartupApproved`), saves the old value first (`startup-undo.json`), and deletes nothing. Security, drivers, Steam and Discord aren't listed. |
 # Security
 
 Match Ready runs as administrator, because pausing Windows services needs it. Admin rights are only ever used for the actions below, and every one of them goes through a safety check first.

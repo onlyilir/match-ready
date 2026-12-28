@@ -62,7 +62,7 @@ public sealed class SettingsWindow : Window
     {
         var s = _s;
         s.Children.Add(Ui.Heading("Apps closed while you play", 0));
-        s.Children.Add(Ui.Muted("Ticked = closed during games. Unticked = left running. Unknown apps are never touched."));
+        s.Children.Add(Ui.Muted("Ticked = closed during games. Unticked = left running. Unknown apps are never touched unless you add them."));
         var normal = _cfg.Apps.Where(a => a.Kind == AppKind.Normal).ToList();
         foreach (var group in normal.Where(a => a.Group is not ("Keep running" or CustomGroup)).GroupBy(a => a.Group))
         {

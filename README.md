@@ -51,6 +51,8 @@ When you restore, services and settings go back exactly as they were. Closed app
 
 - While a boost is on, a **live dashboard** shows how long it's been on, free RAM (and how much the boost freed) and whole-PC CPU use.
 - **What was stopped** lists exactly what each of the last 10 boosts did, with a **Keep running next time** button on every app and service.
+- **Scan my PC** measures for 30 seconds what every program uses, then shows what else you could close. You tick, and the next boost closes it. Nothing is closed by the scan itself. From a terminal: `MatchReady.exe --scan --out report.txt`.
+- **Starts with Windows** (inside the scan window) turns off programs you don't need at sign-in, using the same switches as Task Manager, with an undo.
 - **Settings** lets you search, add any running app to the close list, or untick anything.
 - **Help** has a one-click **self-check** that proves restore puts everything back, plus **Copy log** for asking for help.
 - **Updates in one click** (optional): **Update now** downloads the new version, checks its SHA256 against the release, and reopens the app. Nothing updates without your click.

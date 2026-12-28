@@ -41,6 +41,21 @@ public static class StartupShortcut
         Log.Write("Start with Windows: on (" + Path + ").");
     }
 
+    /// <summary>What a shortcut points to, or null. Reads the .lnk file only.</summary>
+    public static string? TargetOf(string shortcut)
+    {
+        var link = (IShellLinkW)new CShellLink();
+        try
+        {
+            ((IPersistFile)link).Load(shortcut, 0);
+            var sb = new StringBuilder(1024);
+            link.GetPath(sb, sb.Capacity, IntPtr.Zero, 0);
+            return sb.Length > 0 ? sb.ToString() : null;
+        }
+        catch { return null; }
+        finally { Marshal.FinalReleaseComObject(link); }
+    }
+
     [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
     private class CShellLink { }
 

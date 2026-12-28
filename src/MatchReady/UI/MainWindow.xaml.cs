@@ -514,6 +514,7 @@ public partial class MainWindow : Window
             MainButton.SetResourceReference(BackgroundProperty, boosted ? "DangerBrush" : "AccentBrush");
             StatusCard.SetResourceReference(BorderBrushProperty, boosted ? "AccentBrush" : "MutedBrush");
         }
+        ScanCard.Visibility = boosted || _busy ? Visibility.Collapsed : Visibility.Visible;
         System.Windows.Automation.AutomationProperties.SetName(MainButton, MainButton.Content?.ToString() ?? "");
         var tip = _busy ? "Working…" : boosted ? $"Boost active ({_active!.AppsClosed} apps, {_active.ServicesPaused} services)" : "Ready";
         _tray.SetState(boosted, _busy, "Match Ready: " + tip);
@@ -595,6 +596,16 @@ public partial class MainWindow : Window
         SetAutoMode(_cfg.AutoMode);
         if (w.RunQuickSetup) ShowFirstRun(showWelcome: false);
         else if (_active == null && !_busy) SetIdleStatus();
+    }
+
+    void Scan_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || _active != null) return;
+        var w = new ScanWindow(this, _os, _cfg);
+        if (w.ShowDialog() != true) return;
+        SaveConfig();
+        if (_active == null && !_busy)
+            SetStatus("Added to your boost", $"{w.Added} more {(w.Added == 1 ? "program is" : "programs are")} closed or paused from the next boost on. Change it any time in Settings.");
     }
 
     void Help_Click(object sender, RoutedEventArgs e)

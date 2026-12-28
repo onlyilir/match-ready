@@ -10,6 +10,7 @@ public static class ProtectedList
     {
         // The game, Steam, FACEIT and other anti-cheats
         "cs2", "csgo", "steam*", "faceit*", "EasyAntiCheat*", "BEService*", "vgc", "vgtray",
+        "EAAntiCheat*", "PnkBstr*", "ESEA*", "GameMon*",
         // Voice chat
         "discord*",
         // Core Windows
@@ -18,6 +19,9 @@ public static class ProtectedList
         "fontdrvhost", "sihost", "ctfmon", "conhost", "RuntimeBroker", "taskhostw", "spoolsv",
         // Security: Windows Security and Norton
         "MsMpEng", "NisSrv", "SecurityHealth*", "smartscreen", "norton*", "ns*Svc",
+        // Other antivirus programs
+        "avast*", "avg*", "aswidsagent*", "avira*", "avp", "avpui", "ekrn", "egui*", "bdagent", "bdservicehost", "bdntwrk", "vsserv",
+        "mbam*", "malwarebytes*", "mcafee*", "mfe*", "sophos*", "WRSA", "SentinelAgent*", "CSFalcon*",
         // GPU, audio and chipset drivers
         "nvcontainer", "NVDisplay.Container", "nvidia*", "radeon*", "amd*", "atie*", "igfx*", "intel*",
         "realtek*", "rtk*",
@@ -45,6 +49,8 @@ public static class ProtectedList
         "faceit*", "steam*", "Steam Client Service", "EasyAntiCheat*", "BEService*", "vgc", "vgk",
         "WinDefend", "Sense", "WdNisSvc", "WdBoot", "WdFilter", "SecurityHealthService", "wscsvc",
         "mpssvc", "BFE", "norton*", "ns*Svc",
+        "EAAntiCheat*", "PnkBstr*", "ESEA*",
+        "avast*", "avg*", "aswbIDSAgent", "avira*", "AVP*", "ekrn", "bdredline*", "VSSERV", "mbam*", "mcafee*", "mfe*", "sophos*", "WRSVC", "SentinelAgent*", "CSFalcon*",
         "Audiosrv", "AudioEndpointBuilder", "RtkAudioUniversalService", "realtek*",
         "Dhcp", "Dnscache", "NlaSvc", "nsi", "netprofm", "Wcmsvc", "WlanSvc", "LanmanWorkstation", "iphlpsvc",
         "RpcSs", "RpcEptMapper", "DcomLaunch", "PlugPlay", "Power", "EventLog", "gpsvc", "Winmgmt",

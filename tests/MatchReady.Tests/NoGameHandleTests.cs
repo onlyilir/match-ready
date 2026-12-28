@@ -23,7 +23,7 @@ public class NoGameHandleTests
     static extern bool CloseHandle(IntPtr handle);
 
     [Fact]
-    public void Detection_and_dry_run_hold_no_handle_to_cs2()
+    public void Detection_dry_run_and_scan_hold_no_handle_to_cs2()
     {
         var dir = Directory.CreateTempSubdirectory("cs2b-fakegame").FullName;
         AppPaths.OverrideDataDir(Path.Combine(dir, "data"));
@@ -43,6 +43,11 @@ public class NoGameHandleTests
             for (var i = 0; i < 3; i++) Assert.True(BoostEngine.IsGameRunning(os.ListProcesses()));
             new BoostEngine(os, Defaults.Create()).Run(new BoostOptions { DryRun = true, CloseBrowsers = true, CloseRecorder = true });
             StateSnapshot.Capture(os, Defaults.Create());
+            using (var src = new MatchReady.Scan.WindowsScanSource(os))
+            {
+                var scan = new MatchReady.Scan.PcScanner(src, Defaults.Create()).Run(TimeSpan.FromSeconds(3));
+                Assert.DoesNotContain(scan.Items, i => i.Processes.Contains("cs2"));
+            }
             Assert.Throws<MatchReady.Safety.ProtectedTargetException>(() => os.GetProcessPath(new ProcInfo("cs2", gamePid, 1)));
             GC.Collect();
             GC.WaitForPendingFinalizers();

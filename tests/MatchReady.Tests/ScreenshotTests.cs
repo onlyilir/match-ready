@@ -86,6 +86,12 @@ public class ScreenshotTests
                 Render(new UpdateWindow(main, update, os), outDir, "12-update.png");
                 Render(new AskSample(main), outDir, "13-question.png");
 
+                Render(new ScanWindow(main, os, cfg), outDir, "15-scan-intro.png");
+                var scan = new ScanWindow(main, os, cfg);
+                scan.ShowResult(SampleScan());
+                Render(scan, outDir, "16-scan-result.png");
+                Render(new StartupWindow(main, new MatchReady.Scan.StartupItems(p => new MatchReady.Scan.FileFacts("", ""))), outDir, "17-startup.png");
+
                 // High contrast: the same main window drawn with Windows' system colors.
                 ThemeManager.ForceHighContrast = true;
                 ThemeManager.ApplyContrast(app);
@@ -119,6 +125,23 @@ public class ScreenshotTests
             Ui.AddRight(bar, Ui.Button("Close browsers"), Ui.Button("Skip browsers", "PrimaryButton"));
             Content = root;
         }
+    }
+
+    static MatchReady.Scan.ScanResult SampleScan()
+    {
+        const long mb = 1024 * 1024;
+        var r = new MatchReady.Scan.ScanResult { LeftAlone = 94, Seconds = 30 };
+        void Item(string label, MatchReady.Scan.Verdict v, string why, string maker, double cpu, long ram, double gpu, long vram, bool browsers = false, params string[] procs) =>
+            r.Items.Add(new MatchReady.Scan.ScanItem { Label = label, Verdict = v, Why = why, Maker = maker, IsBrowsers = browsers,
+                Usage = new MatchReady.Scan.Usage(cpu, ram * mb, gpu, vram * mb), Processes = procs.ToList() });
+        Item("Overwolf", MatchReady.Scan.Verdict.Safe, "Game overlay platform. It also draws over games, which costs FPS.", "Overwolf Ltd.", 2.4, 780, 4, 310, false, "Overwolf", "OverwolfBrowser");
+        Item("Torrent client", MatchReady.Scan.Verdict.Safe, "Downloads and uploads can raise your ping.", "The qBittorrent Project", 0.6, 210, 0, 0, false, "qbittorrent");
+        Item("Web browsers (Google Chrome)", MatchReady.Scan.Verdict.Choice, "In Auto mode browsers stay open now. Tick to always close them. Unsaved forms are lost.", "Google LLC", 1.9, 1840, 2, 520, true, "chrome");
+        Item("Example Clip Tool", MatchReady.Scan.Verdict.Choice, "Not a program Match Ready knows. Only tick it if you know you don't need it while playing.", "Example Software", 0.7, 340, 0, 0, false, "ExampleClip");
+        Item("Tiny helper", MatchReady.Scan.Verdict.Choice, "Not a program Match Ready knows.", "", 0, 12, 0, 0, false, "tiny");
+        Item("Corsair iCUE", MatchReady.Scan.Verdict.Keep, "Lighting and fans.", "Corsair", 1.2, 400, 0, 0, false, "iCUE");
+        Item("OneDrive", MatchReady.Scan.Verdict.AlreadyClosed, "", "Microsoft", 0.1, 150, 0, 0, false, "OneDrive");
+        return r;
     }
 
     static SessionJournal SampleJournal(bool finished = false)

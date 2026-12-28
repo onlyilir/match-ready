@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 (2026-12-27): scan your PC for more FPS
+
+New
+- **Scan my PC:** measures for 30 seconds how much CPU, memory and graphics power each program uses, then sorts them into "safe to close", "your choice" and "better left running". What you tick is closed (or, for background services, paused) at every boost.
+- The scan points out browsers that stay open in Auto mode.
+- **Starts with Windows:** turn off programs you don't need at sign-in, with the same switches as Task Manager and an undo.
+- `--scan` prints the same report from a terminal. It changes nothing.
+
+Changed
+- More antivirus and anti-cheat programs are on the never-touch list.
+
 ## 1.3.1 (2026-11-27): installer version fix
 
 Fixed

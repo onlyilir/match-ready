@@ -9,6 +9,7 @@ namespace MatchReady;
 /// <summary>
 /// Command-line modes:
 ///   --dry-run          print what a boost would do, change nothing (no admin needed)
+///   --scan [SECONDS]   measure every program and print what could be closed; changes nothing (no admin needed)
 ///   --state            print the current state (services, power plan, settings) as JSON (no admin needed)
 ///   --boost            boost without the window (admin, for testing)
 ///   --restore          restore from session.json without the window (admin, for testing)
@@ -19,10 +20,10 @@ namespace MatchReady;
 public static class Cli
 {
     public static bool IsCliMode(string[] args) =>
-        args.Any(a => a is "--dry-run" or "--state" or "--boost" or "--restore" or "--self-check");
+        args.Any(a => a is "--dry-run" or "--state" or "--scan" or "--boost" or "--restore" or "--self-check");
 
     public static bool NeedsAdmin(string[] args) =>
-        !args.Any(a => a is "--dry-run" or "--state");
+        !args.Any(a => a is "--dry-run" or "--state" or "--scan");
 
     public static int Run(string[] args)
     {
@@ -43,6 +44,12 @@ public static class Cli
             if (args.Contains("--state"))
             {
                 Print(JsonSerializer.Serialize(StateSnapshot.Capture(os, cfg), new JsonSerializerOptions { WriteIndented = true }));
+            }
+            else if (args.Contains("--scan"))
+            {
+                var seconds = int.TryParse(Arg(args, "--scan"), out var n) ? Math.Clamp(n, 3, 300) : 30;
+                using var src = new Scan.WindowsScanSource(os);
+                foreach (var line in Scan.PcScanner.Report(new Scan.PcScanner(src, cfg).Run(TimeSpan.FromSeconds(seconds)))) Print(line);
             }
             else if (args.Contains("--dry-run"))
             {
